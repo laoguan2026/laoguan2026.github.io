@@ -337,11 +337,11 @@ a.sun-whisper:hover{text-decoration:underline;text-underline-offset:4px}
 .tree-root.is-eclipsed [data-sun-trace="github"]{animation-delay:-.9s}
 .tree-root.is-eclipsed [data-sun-trace="games"]{animation-delay:-1.8s}
 .tree-root.is-eclipsed [data-sun-trace="bilibili"]{animation-delay:-2.7s}
-.tree-root.is-eclipsed .sun-value{text-shadow:2px 3px 1px color-mix(in srgb,var(--primary) 24%,transparent)}
-.tree-root.is-eclipsed .sun-value::after{content:attr(data-shadow);position:absolute;inset:0;color:var(--theme);opacity:.75;text-shadow:2px 2px 0 color-mix(in srgb,var(--primary) 35%,transparent);pointer-events:none;animation:sun-shadow-sweep 4.8s ease-in-out infinite alternate}
+.sun-light{position:absolute;z-index:4;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity 1s ease}
+.is-eclipsed:not(.is-retreating) .sun-light{opacity:1;transition:opacity .7s .35s ease}
+.is-retreating .sun-light{opacity:0;transition:opacity 2.4s ease}
 .tree-root.is-retreating .sun-trace{animation:none}
 .tree-root.is-retreating .sun-corona{opacity:0;transition-duration:2.4s}
 @keyframes sun-trace-breathe{0%,100%{stroke-dashoffset:0;opacity:.85}50%{stroke-dashoffset:.07;opacity:.55}}
-@keyframes sun-shadow-sweep{0%{clip-path:polygon(0 0,15% 0,15% 100%,0 100%);transform:translate(1px,1px)}50%{clip-path:polygon(38% 0,62% 0,62% 100%,38% 100%);transform:translate(2px,2px)}100%{clip-path:polygon(85% 0,100% 0,100% 100%,85% 100%);transform:translate(1px,2px)}}
 @media(max-width:760px){.sun-dial{--sun-size:80px}.sun-whisper{font-size:12px}.sun-games{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.is-eclipsed .sun-value::after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

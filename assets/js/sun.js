@@ -11,6 +11,102 @@
     let idleTimer, endTimer, peekTimer, leaveTimer, headingTimer, frame;
     let lastTrigger = core, returningFocus = false;
 
+
+    const light = dial.querySelector('.sun-light');
+    let fogCanvas, shadeCanvas, glyphCanvas, lightSignature = '';
+
+    function paintLight() {
+      if (!eclipsed || retreating || !light) return;
+      const anchor = dial.getBoundingClientRect();
+      const width = document.documentElement.clientWidth, height = innerHeight;
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const parts = [], areas = [];
+      labels.filter(label => label.getAttribute('aria-hidden') === 'false').forEach(label => {
+        const translate = new DOMMatrixReadOnly(getComputedStyle(label).transform).m42;
+        const area = label.getBoundingClientRect();
+        areas.push({x:area.left,y:area.top-translate,w:area.width,h:area.height});
+        label.querySelectorAll('.sun-value').forEach(span => {
+          const node = span.firstChild;
+          if (!node || node.nodeType !== Node.TEXT_NODE) return;
+          const style = getComputedStyle(span);
+          const font = style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+          const range = document.createRange();
+          let offset = 0, run;
+          for (const character of node.textContent) {
+            range.setStart(node,offset); offset += character.length; range.setEnd(node,offset);
+            const box = range.getBoundingClientRect(), top = box.top-translate;
+            if (!run || Math.abs(run.y-top)>1) {
+              run={text:'',x:box.left,y:top,w:0,h:box.height,font};
+              parts.push(run);
+            }
+            run.text += character;
+            run.w = Math.max(run.w,box.right-run.x);
+          }
+        });
+      });
+      const signature = JSON.stringify([width,height,isDark,parts.map(part=>[part.text,Math.round(part.x-anchor.left),Math.round(part.y-anchor.top),Math.round(part.w)])]);
+      if (signature === lightSignature) return;
+      lightSignature = signature;
+      const ratio = Math.min(devicePixelRatio||1,1.25,2048/width);
+      fogCanvas ||= document.createElement('canvas');
+      shadeCanvas ||= document.createElement('canvas');
+      glyphCanvas ||= document.createElement('canvas');
+      [light,fogCanvas,shadeCanvas].forEach(canvas=>{
+        canvas.width=Math.ceil(width*ratio); canvas.height=Math.ceil(height*ratio);
+      });
+      light.style.left=-anchor.left+'px'; light.style.top=-anchor.top+'px';
+      light.style.width=width+'px'; light.style.height=height+'px';
+      const output=light.getContext('2d'), fog=fogCanvas.getContext('2d'), shade=shadeCanvas.getContext('2d');
+      if(!output||!fog||!shade) return;
+      [output,fog,shade].forEach(context=>context.setTransform(ratio,0,0,ratio,0,0));
+      const center=core.getBoundingClientRect();
+      const sx=center.left+center.width/2, sy=center.top+center.height/2;
+      const length=Math.max(110,Math.min(190,width*.13));
+      const color=isDark?'237,238,233':'25,28,33';
+      // A thin haze passes through the text plane; the glyphs cut away its rays.
+      areas.forEach(area=>{
+        const cx=area.x+area.w/2, cy=area.y+area.h/2;
+        const distance=Math.max(70,Math.hypot(cx-sx,cy-sy));
+        const dx=(cx-sx)/distance, dy=(cy-sy)/distance, px=-dy, py=dx;
+        const half=Math.max(13,(Math.abs(px)*area.w+Math.abs(py)*area.h)/2+9);
+        const front={x:cx-dx*18,y:cy-dy*18}, end={x:cx+dx*length,y:cy+dy*length};
+        const farHalf=half*(1+length/distance);
+        const gradient=fog.createLinearGradient(front.x,front.y,end.x,end.y);
+        const strength=isDark ? .145 : .075;
+        gradient.addColorStop(0,'rgba('+color+',0)');
+        gradient.addColorStop(.16,'rgba('+color+','+strength+')');
+        gradient.addColorStop(.58,'rgba('+color+','+(strength*.48)+')');
+        gradient.addColorStop(1,'rgba('+color+',0)');
+        fog.filter='blur(5px)'; fog.fillStyle=gradient; fog.beginPath();
+        fog.moveTo(front.x+px*half,front.y+py*half);
+        fog.lineTo(end.x+px*farHalf,end.y+py*farHalf);
+        fog.lineTo(end.x-px*farHalf,end.y-py*farHalf);
+        fog.lineTo(front.x-px*half,front.y-py*half);
+        fog.closePath(); fog.fill();
+      });
+      parts.forEach(part=>{
+        if(!part.w||!part.h) return;
+        const pad=4, w=part.w+pad*2, h=part.h+pad*2;
+        glyphCanvas.width=Math.ceil(w*ratio); glyphCanvas.height=Math.ceil(h*ratio);
+        const glyph=glyphCanvas.getContext('2d');
+        glyph.setTransform(ratio,0,0,ratio,0,0); glyph.font=part.font; glyph.fillStyle='#fff';
+        const metrics=glyph.measureText(part.text);
+        const ascent=metrics.fontBoundingBoxAscent||metrics.actualBoundingBoxAscent;
+        const descent=metrics.fontBoundingBoxDescent||metrics.actualBoundingBoxDescent;
+        glyph.fillText(part.text,pad,pad+(part.h-ascent-descent)/2+ascent);
+        const distance=Math.max(70,Math.hypot(part.x+part.w/2-sx,part.y+part.h/2-sy));
+        for(let step=80;step>=1;step--){
+          const t=step/80, scale=1+length*t/distance;
+          shade.globalAlpha=.10*Math.pow(1-t,1.2);
+          shade.drawImage(glyphCanvas,sx+(part.x-pad-sx)*scale,sy+(part.y-pad-sy)*scale,w*scale,h*scale);
+        }
+      });
+      fog.filter='blur(1.35px)'; fog.globalCompositeOperation='destination-out';
+      fog.drawImage(shadeCanvas,0,0,width,height);
+      output.filter='blur(.6px)'; output.drawImage(fogCanvas,0,0,width,height);
+      light.dataset.shafts=String(areas.length);
+    }
+
     function layout() {
       const box = dial.getBoundingClientRect(), scale = box.width / 96;
       const wide = box.left >= 232 && innerWidth >= 1200 && box.top >= 116;
@@ -44,6 +140,7 @@
         bottom = Math.max(bottom,lineY+20);
       });
       root.style.setProperty('--sun-space',Math.max(185,bottom)+'px');
+      paintLight();
     }
 
     function queueLayout() {cancelAnimationFrame(frame); frame=requestAnimationFrame(layout);}
@@ -92,6 +189,9 @@
       eclipsed=false; retreating=false;
       root.classList.remove('is-eclipsed','is-retreating');
       dial.dataset.eclipse='false'; dial.dataset.phase='idle';
+      lightSignature='';
+      [light,fogCanvas,shadeCanvas,glyphCanvas].filter(Boolean).forEach(canvas=>{canvas.width=1;canvas.height=1;});
+      if(light){light.style.width='0px';light.style.height='0px';}
       setProgress(0,0);
       if (hovered) show(hovered,'hover',dial.querySelector('[data-sun-ray="'+hovered+'"]'));
       status.textContent='日食退去，太阳重新亮起。';
@@ -118,7 +218,7 @@
       if (progress>=1-1e-8) {
         setProgress(1); eclipsed=true;
         dial.dataset.phase='eclipse'; dial.dataset.eclipse='true';
-        root.classList.add('is-eclipsed'); expose(keys);
+        lightSignature=''; root.classList.add('is-eclipsed'); expose(keys);
         core.setAttribute('aria-label','日食，六秒后缓缓退去');
         status.textContent='日食。四束光线全部展开，六秒后缓缓退去。';
         idleTimer=setTimeout(retreat,HOLD);
@@ -163,6 +263,7 @@
       hide();
       if(restore){returningFocus=true;lastTrigger.focus({preventScroll:true});returningFocus=false;}
     });
+    new MutationObserver(queueLayout).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     addEventListener('resize',queueLayout);
     addEventListener('scroll',queueLayout,{passive:true});
     dial.dataset.phase='idle';setProgress(0,0);layout();
