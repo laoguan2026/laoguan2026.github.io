@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="post-single article-shell">
   <header class="post-header">{{ partial "breadcrumbs.html" . }}<p class="eyebrow">{{ if eq .Section "posts" }}{{ with first 1 (.GetTerms "categories") }}{{ range . }}{{ .LinkTitle }}{{ end }}{{ else }}NOTES{{ end }}{{ else }}ABOUT / SHAMIRSσL{{ end }}</p><h1 class="post-title">{{ .Title }}</h1>{{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}{{ if and (eq .Section "posts") (not (.Param "hideMeta")) }}<div class="post-meta">{{ partial "post_meta.html" . }}</div>{{ end }}</header>
-  {{ if eq .Params.competition "geek-17" }}<nav class="writeup-context" aria-label="比赛专辑"><a href="{{ "ctf/geek-17/" | relURL }}">← 第十七届极客大挑战 WP</a><span>{{ .Params.discipline }} / {{ .Params.week }}</span></nav>{{ end }}
+  {{ $key := .Params.album | default .Params.competition }}{{ if $key }}{{ $data := partial "blog_data.html" . }}{{ with where $data.albums "Params.album_id" $key }}{{ range first 1 . }}<nav class="writeup-context" aria-label="所属专辑"><a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ with $.Params.discipline }}<span>{{ . }}{{ with $.Params.week }} / {{ . }}{{ end }}</span>{{ end }}</nav>{{ end }}{{ end }}{{ end }}
   {{ if .Param "ShowToc" }}{{ partial "toc.html" . }}{{ end }}
   <div class="post-content md-content">{{ partial "anchored_headings.html" .Content }}</div>
   {{ if eq .Section "posts" }}<footer class="post-footer">{{ with .GetTerms "tags" }}<ul class="post-tags">{{ range . }}<li><a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}{{ if .Param "ShowPostNavLinks" }}{{ partial "post_nav_links.html" . }}{{ end }}<a class="text-link back-to-notes" href="{{ "posts/" | relURL }}">← 返回全部文章</a></footer>{{ end }}

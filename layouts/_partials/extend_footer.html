@@ -18,3 +18,5 @@
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 })();
 </script>
+{{ if or .IsHome (eq .Layout "about") }}{{ with resources.Get "js/sun.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
+{{ if eq .Layout "article_index" }}{{ with resources.Get "js/article-index.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}

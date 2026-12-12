@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $members := union (where $posts "Params.album" .Params.album_id) (where $posts "Params.competition" .Params.album_id) }}
+<div class="collection-page"><header class="page-header"><p class="eyebrow">COLLECTION / {{ len $members }} ENTRIES</p><h1>{{ .Title }}<span class="heading-dot">.</span></h1>{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}</header>
+<div class="post-content collection-intro">{{ .Content }}</div>
+<div class="notes-list">{{ range $i, $post := $members.ByDate.Reverse }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1)) }}{{ else }}<p class="empty-note">这个专辑的第一篇文章，正在路上。</p>{{ end }}</div>
+<a class="text-link contest-back" href="{{ "posts/" | relURL }}">← 返回博客</a></div>
+{{ end }}

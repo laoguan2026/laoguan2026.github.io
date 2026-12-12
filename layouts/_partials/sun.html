@@ -1,0 +1,24 @@
+{{ $info := hugo.Data.sun }}
+{{ $id := cond .IsHome "sun-home" "sun-about" }}
+<div class="sun-dial" data-sun data-clicks="0" data-eclipse="false">
+  <svg class="sun-origin" viewBox="0 0 96 108" fill="none" stroke="currentColor" stroke-width="1" role="group" aria-label="太阳的四束光线">
+    <defs><clipPath id="{{ $id }}-clip"><circle cx="32" cy="44" r="13.4"/></clipPath></defs>
+    <g aria-hidden="true"><circle class="sun-corona" cx="32" cy="44" r="14.5"/><circle cx="32" cy="44" r="13" fill="currentColor" fill-opacity=".12"/><circle cx="32" cy="44" r="3" fill="currentColor" stroke="none"/>
+      <g clip-path="url(#{{ $id }}-clip)"><circle class="sun-cover" cx="32" cy="44" r="14.8" stroke="none"/></g>
+      <path d="M32 68v40M56 44h40M15 61l-8 8m42-8 9 9M23 22l-4-9m26 63 4 10M10 35 1 31m53 22 13 5M41 22l4-10M10 53 1 57"/>
+    </g>
+    {{ range slice "qq" "github" "games" "bilibili" }}<path class="sun-trace" data-sun-trace="{{ . }}" pathLength="1" aria-hidden="true"/><path class="sun-trace-hit" data-sun-hit="{{ . }}" aria-hidden="true"/>{{ end }}
+    <g class="sun-ray" data-sun-ray="qq" role="button" tabindex="0" aria-label="展开 QQ 与邮箱" aria-controls="{{ $id }}-whispers" aria-expanded="false"><path class="sun-ray-line" d="M15 27 7 19"/><circle class="sun-hit" cx="7" cy="19" r="11"/></g>
+    <g class="sun-ray" data-sun-ray="github" role="button" tabindex="0" aria-label="展开 GitHub 账号" aria-controls="{{ $id }}-whispers" aria-expanded="false"><path class="sun-ray-line" d="M32 20V8"/><circle class="sun-hit" cx="32" cy="8" r="11"/></g>
+    <g class="sun-ray" data-sun-ray="games" role="button" tabindex="0" aria-label="展开喜欢的游戏" aria-controls="{{ $id }}-whispers" aria-expanded="false"><path class="sun-ray-line" d="M49 27 58 18"/><circle class="sun-hit" cx="58" cy="18" r="11"/></g>
+    <g class="sun-ray" data-sun-ray="bilibili" role="button" tabindex="0" aria-label="展开 B 站名称" aria-controls="{{ $id }}-whispers" aria-expanded="false"><path class="sun-ray-line" d="M8 44H0"/><circle class="sun-hit" cx="0" cy="44" r="11"/></g>
+  </svg>
+  <button class="sun-core" type="button" title="点一下" aria-label="随机展开一束光线，日食进度 0 / 18" aria-controls="{{ $id }}-whispers" aria-expanded="false"></button>
+  <div class="sun-whispers" id="{{ $id }}-whispers">
+    <a class="sun-whisper" data-sun-detail="qq" aria-hidden="true" tabindex="-1" href="mailto:{{ $info.email }}"><span class="sun-value" data-shadow="{{ $info.email }}">{{ $info.email }}</span></a>
+    <a class="sun-whisper" data-sun-detail="github" aria-hidden="true" tabindex="-1" href="{{ $info.github_url }}" target="_blank" rel="noopener"><span class="sun-value" data-shadow="GitHub / {{ $info.github }}">GitHub / {{ $info.github }}</span></a>
+    <p class="sun-whisper sun-games" data-sun-detail="games" aria-hidden="true">{{ range $i, $game := $info.games }}{{ if $i }} / {{ end }}<span class="sun-value" data-shadow="{{ $game }}">{{ $game }}</span>{{ end }}</p>
+    <p class="sun-whisper" data-sun-detail="bilibili" aria-hidden="true"><span class="sun-value" data-shadow="B站 / {{ $info.bilibili }}">B站 / {{ $info.bilibili }}</span></p>
+  </div>
+  <p class="sr-only sun-announcement" aria-live="polite" aria-atomic="true"></p>
+</div>

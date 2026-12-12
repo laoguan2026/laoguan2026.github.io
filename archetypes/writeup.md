@@ -6,6 +6,7 @@ summary: ""
 categories: ["日常学习"]
 tags: ["Pwn"]
 competition: "geek-17"
+album: "geek-17"
 discipline: "Pwn"
 week: "Week1"
 competition_order: 100

@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $data := partial "blog_data.html" . }}
+{{ $albumNames := dict }}{{ range $data.albums }}{{ $albumNames = merge $albumNames (dict .Params.album_id .Title) }}{{ end }}
+<header class="page-header"><p class="eyebrow">ARTICLE INDEX</p><h1>文章索引<span class="heading-dot">.</span></h1><p class="page-description">所有文章，包括专辑里的题解。按标题、标签或专辑查找。</p></header>
+<div class="index-tools" data-article-index>
+  <label class="index-search"><span>关键词</span><input type="search" id="article-query" placeholder="标题、标签、专辑名称" autocomplete="off"></label>
+  <label><span>分类</span><select id="article-category"><option value="">全部分类</option><option>日常学习</option><option>日常整活</option></select></label>
+  <label><span>标签</span><select id="article-tag"><option value="">全部标签</option>{{ range site.Taxonomies.tags.Alphabetical }}<option value="{{ .Page.LinkTitle }}">{{ .Page.LinkTitle }}</option>{{ end }}</select></label>
+  <label><span>专辑</span><select id="article-album"><option value="">全部文章</option><option value="_standalone">独立文章</option>{{ range $data.albums }}<option value="{{ .Params.album_id }}">{{ .Title }}</option>{{ end }}</select></label>
+</div>
+<div class="index-status"><p aria-live="polite">共 <span id="article-count">{{ len $data.posts }}</span> 篇文章</p><div><button type="button" id="article-reset">清除筛选</button><a href="{{ "tags/" | relURL }}">标签</a><a href="{{ "archives/" | relURL }}">按年份归档</a></div></div>
+<div class="article-index-list">
+{{ range $data.posts.ByDate.Reverse }}{{ $key := .Params.album | default .Params.competition | default "" }}{{ $albumName := index $albumNames $key | default $key }}{{ $tags := .Params.tags | default slice }}{{ $categories := .Params.categories | default slice }}
+<article class="index-entry" data-index-row data-category="{{ delimit $categories "|" }}" data-tags="{{ delimit $tags "|" }}" data-album="{{ $key }}" data-search="{{ printf "%s %s %s %s" .Title (delimit $tags " ") $albumName (delimit $categories " ") | lower }}">
+  <div class="index-entry-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ with where $data.albums "Params.album_id" $key }}{{ range first 1 . }}<a href="{{ .RelPermalink }}">专辑 / {{ .Title }}</a>{{ end }}{{ else }}{{ if $key }}<span>专辑 / {{ $albumName }}</span>{{ else }}<span>独立文章</span>{{ end }}{{ end }}</div>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h2>
+  {{ with .GetTerms "tags" }}<div class="index-tags">{{ range . }}<a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+</article>{{ end }}
+</div>
+<p class="empty-note" id="article-empty" hidden>没有找到符合条件的文章，试着减少几个筛选条件。</p>
+<noscript><p class="empty-note">下面列出了全部文章。也可以使用浏览器的页面查找功能。</p></noscript>
+{{ end }}

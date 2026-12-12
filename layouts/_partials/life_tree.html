@@ -1,10 +1,7 @@
 <section class="life-tree" aria-labelledby="life-tree-title">
   <div class="tree-root">
-    <svg class="sun-origin" viewBox="0 0 96 108" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <circle cx="32" cy="44" r="13"/><circle cx="32" cy="44" r="3" fill="currentColor" stroke="none"/>
-      <path d="M32 20V8m0 60v40M8 44H0m56 0h40M15 27 7 19m42 8 9-9M15 61l-8 8m42-8 9 9M23 22l-4-9m26 63 4 10M10 35 1 31m53 22 13 5M41 22l4-10M10 53 1 57"/>
-    </svg>
-    <div><h2 id="life-tree-title">一些足迹</h2><p class="tree-subtitle">在成都信息工程大学读网安，也在解题和生活里慢慢探索。</p></div>
+    {{ partial "sun.html" . }}
+    <div class="tree-heading"><h2 id="life-tree-title">一些足迹</h2><p class="tree-subtitle">在成都信息工程大学读网安，也在解题和生活里慢慢探索。</p></div>
   </div>
   <ul class="tree-branches">
     <li class="tree-branch">

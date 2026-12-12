@@ -1,0 +1,4 @@
+{{ $album := . }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $members := union (where $posts "Params.album" $album.Params.album_id) (where $posts "Params.competition" $album.Params.album_id) }}
+<a class="album-card" href="{{ $album.RelPermalink }}"><span class="eyebrow">专辑 / {{ len $members }} 篇文章</span><strong>{{ $album.Title }}</strong><span class="album-summary">{{ $album.Summary | plainify | htmlUnescape | truncate 95 }}</span><span class="album-arrow" aria-hidden="true">↗</span></a>

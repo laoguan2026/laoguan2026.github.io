@@ -1,0 +1,6 @@
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $standalone := slice }}
+{{ range $posts }}{{ if and (not .Params.album) (not .Params.competition) }}{{ $standalone = $standalone | append . }}{{ end }}{{ end }}
+{{ $albums := slice }}
+{{ range site.RegularPages }}{{ if and .Params.album_id (in (slice "contest" "collection") .Layout) }}{{ $albums = $albums | append . }}{{ end }}{{ end }}
+{{ return (dict "posts" $posts "standalone" $standalone "albums" $albums) }}

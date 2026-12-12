@@ -38,7 +38,7 @@ tags: ["Pwn"]
 
 ## 极客大挑战 WP 专辑
 
-专辑入口为 `/ctf/geek-17/`，每道题作为一篇独立文章，既出现在「日常学习」，也自动归入比赛专辑。
+专辑入口为 `/ctf/geek-17/`，每道题作为一篇独立文章。博客主页只保留一个专辑入口，题解可从专辑、文章索引、标签和搜索中找到。
 
 ```powershell
 hugo new content --kind writeup posts/geek-17-challenge-name.md
@@ -48,11 +48,14 @@ hugo new content --kind writeup posts/geek-17-challenge-name.md
 
 ## 修改个人资料和图片
 
+完整的发文、配图、标签和专辑操作见 [写作指南](写作指南.md)。
+
 - 比赛成绩：`data/competitions.toml`，未确认的日期不填写。
 - Earth Online 成就：`data/achievements.toml`。
 - 个人介绍：`content/about.md` 与 `layouts/index.html` 的介绍区。
 - 首屏落日照片：`assets/images/sunset.jpg`；分享预览图为 `static/images/hero-bg.jpg`。
 - 树状经历：`layouts/_partials/life_tree.html`。
+- 太阳中的个人信息：`data/sun.toml`；交互与日食时长：`assets/js/sun.js`。
 - 颜色、比例和手机适配：`assets/css/extended/shamirsol.css`。
 
 推送到 `main` 会触发仓库已有的 GitHub Pages 部署。设计改动应先在预览分支确认，再合入发布。

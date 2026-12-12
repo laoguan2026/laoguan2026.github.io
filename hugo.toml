@@ -90,9 +90,9 @@ defaultContentLanguage = "zh-cn"
     weight = 20
 
   [[menu.main]]
-    identifier = "archives"
-    name = "归档"
-    url = "/archives/"
+    identifier = "articles"
+    name = "索引"
+    url = "/articles/"
     weight = 30
 
   [[menu.main]]

@@ -1,15 +1,20 @@
 {{ define "main" }}
-{{ $study := where .RegularPages "Params.categories" "intersect" (slice "日常学习") }}
-{{ $life := where .RegularPages "Params.categories" "intersect" (slice "日常整活") }}
+{{ $data := partial "blog_data.html" . }}
+{{ $study := where $data.standalone "Params.categories" "intersect" (slice "日常学习") }}
+{{ $life := where $data.standalone "Params.categories" "intersect" (slice "日常整活") }}
+{{ $studyAlbums := slice }}{{ $lifeAlbums := slice }}
+{{ range $data.albums }}{{ if eq (.Params.collection_category | default "日常学习") "日常整活" }}{{ $lifeAlbums = $lifeAlbums | append . }}{{ else }}{{ $studyAlbums = $studyAlbums | append . }}{{ end }}{{ end }}
 <header class="page-header collection-header"><p class="eyebrow">THE NOTEBOOK</p><h1>博客<span class="heading-dot">.</span></h1><p class="page-description">学习有学习的进度，整活有整活的快乐。</p></header>
+<nav class="blog-find" aria-label="查找文章"><a href="{{ "articles/" | relURL }}">文章索引 <span aria-hidden="true">↗</span></a><a href="{{ "tags/" | relURL }}">按标签找 <span aria-hidden="true">↗</span></a><a href="{{ "search/" | relURL }}">全文搜索 <span aria-hidden="true">↗</span></a></nav>
 <nav class="notebook-nav" aria-label="博客分区"><a href="#study">01 <span>日常学习</span><span aria-hidden="true">↘</span></a><a href="#life">02 <span>日常整活</span><span aria-hidden="true">↘</span></a></nav>
 <section class="notebook-section" id="study" aria-labelledby="study-title">
-  <div class="section-heading"><div><p class="eyebrow">01 / LEARNING</p><h2 id="study-title">日常学习</h2><p class="section-description">学习感想、过程笔记，还有那些终于解出来的题。</p></div><span class="collection-count">{{ len $study }} 篇</span></div>
-  <a class="contest-entry" href="{{ "ctf/geek-17/" | relURL }}"><span class="eyebrow">CTF 专辑</span><span>第十七届极客大挑战</span><span class="secondary-text">Stimecho · 校内组冠军</span><span class="contest-entry-arrow" aria-hidden="true">↗</span></a>
+  <div class="section-heading"><div><p class="eyebrow">01 / LEARNING</p><h2 id="study-title">日常学习</h2><p class="section-description">学习感想与过程笔记。成系列的文章，收进专辑。</p></div><span class="collection-count">{{ len $study }} 篇文章 · {{ len $studyAlbums }} 个专辑</span></div>
+  <div class="album-list">{{ range $studyAlbums }}{{ partial "album_card.html" . }}{{ end }}</div>
   <div class="notes-list">{{ range $i, $post := $study.ByDate.Reverse }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1)) }}{{ else }}<p class="empty-note">学习记录，慢慢写下来。</p>{{ end }}</div>
 </section>
 <section class="notebook-section" id="life" aria-labelledby="life-title">
-  <div class="section-heading"><div><p class="eyebrow">02 / JUST FOR FUN</p><h2 id="life-title">日常整活</h2><p class="section-description">认真生活，偶尔跑偏。把觉得有趣的东西留在这里。</p></div><span class="collection-count">{{ len $life }} 篇</span></div>
+  <div class="section-heading"><div><p class="eyebrow">02 / JUST FOR FUN</p><h2 id="life-title">日常整活</h2><p class="section-description">认真生活，偶尔跑偏。把觉得有趣的东西留在这里。</p></div><span class="collection-count">{{ len $life }} 篇文章{{ with $lifeAlbums }} · {{ len . }} 个专辑{{ end }}</span></div>
+  {{ with $lifeAlbums }}<div class="album-list">{{ range . }}{{ partial "album_card.html" . }}{{ end }}</div>{{ end }}
   <div class="notes-list">{{ range $i, $post := $life.ByDate.Reverse }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1)) }}{{ else }}<p class="empty-note">这次会整什么活呢？</p>{{ end }}</div>
 </section>
 {{ end }}

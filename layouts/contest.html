@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{ $writeups := where (where site.RegularPages "Section" "posts") "Params.competition" .Params.competition }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $key := .Params.album_id | default .Params.competition }}
+{{ $writeups := union (where $posts "Params.competition" $key) (where $posts "Params.album" $key) }}
 {{ $disciplines := slice "Pwn" "Reverse" "Misc" "Web" }}
 <div class="contest-page"><header class="page-header"><p class="eyebrow">CTF / COMPETITION ARCHIVE</p><h1>{{ .Title }}<span class="heading-dot">.</span></h1><p class="page-description">一场比赛，一份留下来的记录。</p></header>
   <dl class="contest-facts"><div><dt>成绩</dt><dd>校内组一等奖 · 冠军</dd></div><div><dt>当时的 ID</dt><dd>Stimecho</dd></div><div><dt>WP 归档</dt><dd>{{ len $writeups }} 篇{{ if not $writeups }} · 整理中{{ end }}</dd></div></dl>

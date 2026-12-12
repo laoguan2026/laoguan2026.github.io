@@ -3,6 +3,8 @@ title: "第十七届极客大挑战"
 layout: "contest"
 url: "/ctf/geek-17/"
 competition: "geek-17"
+album_id: "geek-17"
+collection_category: "日常学习"
 summary: "校内组一等奖、冠军。参赛 ID：Stimecho。按方向、周次收录比赛 WP。"
 searchHidden: true
 ---
