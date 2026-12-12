@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="about-page">
+  <header class="page-header"><p class="eyebrow">ABOUT / SHAMIRSσL</p><h1>关于我<span class="heading-dot">.</span></h1><p class="page-description">Shamirsol，也写作 Shamirsσl。</p></header>
+  <section class="about-introduction"><div class="post-content">{{ .Content }}</div><div class="identity-card"><span class="eyebrow">CURRENTLY</span><p>成都信息工程大学</p><p>网络空间安全 · 大一在读</p><span class="identity-divider"></span><p>三叶草安全技术小组</p><p class="secondary-text">Syclover / Pwn</p></div></section>
+  <div class="about-tree">{{ partial "life_tree.html" . }}</div>
+</div>
+{{ end }}

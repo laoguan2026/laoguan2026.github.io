@@ -1,7 +1,6 @@
 baseURL = 'https://laoguan2026.github.io/'
 title = "Shamirsol的博客"
 theme = "PaperMod"
-paginate = 10
 enableRobotsTXT = true
 buildDrafts = false
 buildFuture = false
@@ -16,7 +15,9 @@ defaultContentLanguage = "zh-cn"
 [params]
   env = "production"
   title = "Shamirsol的博客"
-  description = "🚧 施工中 — CTF Pwn & 技术随笔"
+  description = "Shamirsσl 的个人博客，记录 Pwn、二进制安全学习与日常随想。"
+  mainSections = ["posts"]
+  images = ["images/hero-bg.jpg"]
   keywords = ["CTF", "Pwn", "二进制安全", "Shamirsol", "SYC"]
   author = "Shamirsol"
   defaultTheme = "dark"
@@ -53,7 +54,7 @@ defaultContentLanguage = "zh-cn"
 
   [params.label]
     text = "Shamirsol"
-    icon = "/apple-touch-icon.png"
+    icon = ""
     iconHeight = 35
 
   [params.analytics]
@@ -61,7 +62,7 @@ defaultContentLanguage = "zh-cn"
 
   [params.assets]
     disableHLJS = false
-    favicon = "/favicon.ico"
+    favicon = "/favicon.svg"
     favicon16x16 = "/favicon-16x16.png"
     favicon32x32 = "/favicon-32x32.png"
     apple_touch_icon = "/apple-touch-icon.png"
@@ -122,3 +123,6 @@ defaultContentLanguage = "zh-cn"
   threshold = 0.4
   minMatchCharLength = 0
   keys = ["title", "permalink", "summary", "content"]
+
+[pagination]
+  pagerSize = 10

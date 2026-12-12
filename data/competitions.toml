@@ -1,0 +1,20 @@
+[[items]]
+name = "moeCTF 新生赛"
+result = "参赛"
+note = ""
+
+[[items]]
+name = "PKW 新生赛"
+result = "三等奖"
+note = ""
+
+[[items]]
+name = "诚信大第二届 CTF 个人赛"
+result = "一等奖"
+note = "该赛事最高奖项为特等奖。"
+
+[[items]]
+name = "第十七届极客大挑战"
+result = "校内组一等奖 · 冠军"
+note = "参赛 ID：Stimecho"
+url = "/ctf/geek-17/"

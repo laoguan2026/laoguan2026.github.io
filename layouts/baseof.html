@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="{{ site.Language }}" data-theme="{{ site.Params.defaultTheme | default "dark" }}">
+<head>{{ partial "head.html" . }}</head>
+<body class="site-body{{ if .IsHome }} is-home{{ end }}{{ if or (ne .Kind "page") (in (slice "archives" "search") .Layout) }} list{{ end }}" id="top">
+{{ partial "header.html" . }}
+<main class="main" id="content" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+</body></html>

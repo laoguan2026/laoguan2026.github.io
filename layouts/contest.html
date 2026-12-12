@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $writeups := where (where site.RegularPages "Section" "posts") "Params.competition" .Params.competition }}
+{{ $disciplines := slice "Pwn" "Reverse" "Misc" "Web" }}
+<div class="contest-page"><header class="page-header"><p class="eyebrow">CTF / COMPETITION ARCHIVE</p><h1>{{ .Title }}<span class="heading-dot">.</span></h1><p class="page-description">一场比赛，一份留下来的记录。</p></header>
+  <dl class="contest-facts"><div><dt>成绩</dt><dd>校内组一等奖 · 冠军</dd></div><div><dt>当时的 ID</dt><dd>Stimecho</dd></div><div><dt>WP 归档</dt><dd>{{ len $writeups }} 篇{{ if not $writeups }} · 整理中{{ end }}</dd></div></dl>
+  <div class="post-content contest-intro">{{ .Content }}</div>
+  {{ if $writeups }}
+  <nav class="contest-directory" aria-label="按题目方向跳转">{{ range $disciplines }}{{ $group := where $writeups "Params.discipline" . }}{{ if $group }}<a href="#{{ . | urlize }}"><span>{{ . }}</span><span>{{ len $group }} 篇 <span aria-hidden="true">↓</span></span></a>{{ end }}{{ end }}</nav>
+  {{ range $disciplines }}{{ $group := where $writeups "Params.discipline" . }}{{ if $group }}
+  <section class="writeup-group" id="{{ . | urlize }}" aria-label="{{ . }} 题解"><div class="section-heading"><h2>{{ . }}</h2><span class="collection-count">{{ len $group }} 篇</span></div>
+    {{ range slice "Week1" "Week2" "Week3" }}{{ $week := where $group "Params.week" . }}{{ if $week }}<h3 class="week-heading">{{ . }}</h3><div class="notes-list">{{ range sort $week "Params.competition_order" }}{{ partial "note_row.html" (dict "page" . "number" .Params.competition_order "contest" true) }}{{ end }}</div>{{ end }}{{ end }}
+  </section>{{ end }}{{ end }}
+  {{ $other := slice }}{{ range $writeups }}{{ if or (not (in $disciplines .Params.discipline)) (not (in (slice "Week1" "Week2" "Week3") .Params.week)) }}{{ $other = $other | append . }}{{ end }}{{ end }}
+  {{ with $other }}<section class="writeup-group"><div class="section-heading"><h2>其他题解</h2></div><div class="notes-list">{{ range $i, $post := . }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1) "contest" true) }}{{ end }}</div></section>{{ end }}
+  {{ else }}<div class="notes-list archive-empty"><span aria-hidden="true">↳</span><p>WP 正在整理。</p></div>{{ end }}
+  <a class="text-link contest-back" href="{{ "posts/#study" | relURL }}">← 返回日常学习</a>
+</div>
+{{ end }}

@@ -1,0 +1,24 @@
+[[items]]
+code = "LV18 / LV++"
+title = "18岁！"
+description = "Earth Online，新等级解锁。"
+
+[[items]]
+code = "MAP / HEBEI"
+title = "！？高考高？！"
+description = "逃离热门大区 hebei。"
+
+[[items]]
+code = "SKILL / CTF"
+title = "CTF？"
+description = "C什么F？CTF。什么TF？"
+
+[[items]]
+code = "FIRST / CHAMPION"
+title = "我们是冠军"
+description = "第一次在 CTF 比赛拿冠军，虽然很机缘巧合。"
+
+[[items]]
+code = "GUILD / SYCLOVER"
+title = "Syclover"
+description = "待发力……"

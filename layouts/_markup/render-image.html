@@ -1,0 +1,10 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $src := $url.String -}}
+{{- $width := 0 -}}{{- $height := 0 -}}
+{{- if not $url.IsAbs -}}
+  {{- with or (.PageInner.Resources.Get (strings.TrimPrefix "./" $url.Path)) (resources.Get (strings.TrimPrefix "./" $url.Path)) -}}
+    {{- $src = .RelPermalink -}}
+    {{- $width = .Width -}}{{- $height = .Height -}}
+  {{- end -}}
+{{- end -}}
+<a class="article-image-link" href="{{ $src | safeURL }}" target="_blank" rel="noopener" title="查看原图（新窗口）"><img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }} loading="lazy" decoding="async"></a>

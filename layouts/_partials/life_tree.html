@@ -1,0 +1,34 @@
+<section class="life-tree" aria-labelledby="life-tree-title">
+  <div class="tree-root">
+    <svg class="sun-origin" viewBox="0 0 96 108" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="32" cy="44" r="13"/><circle cx="32" cy="44" r="3" fill="currentColor" stroke="none"/>
+      <path d="M32 20V8m0 60v40M8 44H0m56 0h40M15 27 7 19m42 8 9-9M15 61l-8 8m42-8 9 9M23 22l-4-9m26 63 4 10M10 35 1 31m53 22 13 5M41 22l4-10M10 53 1 57"/>
+    </svg>
+    <div><h2 id="life-tree-title">一些足迹</h2><p class="tree-subtitle">在成都信息工程大学读网安，也在解题和生活里慢慢探索。</p></div>
+  </div>
+  <ul class="tree-branches">
+    <li class="tree-branch">
+      <div class="branch-heading"><h3>学习经历</h3><span class="branch-state">在读</span></div>
+      <p class="branch-description">成都信息工程大学</p>
+      <ul class="tree-twigs"><li><h4>网络空间安全</h4><p>大一 · 正在学习二进制安全 / Pwn</p></li></ul>
+    </li>
+    <li class="tree-branch">
+      <div class="branch-heading"><h3>CTF 竞赛</h3><span class="branch-state">继续解题</span></div>
+      <ul class="tree-twigs competition-twigs">
+        {{ range hugo.Data.competitions.items }}<li><div class="twig-heading"><h4>{{ .name }}</h4><span class="twig-result">{{ .result }}</span></div>{{ with .note }}<p>{{ . }}</p>{{ end }}{{ with .url }}<a class="text-link twig-link" href="{{ . | relURL }}">比赛与 WP 归档 <span aria-hidden="true">↗</span></a>{{ end }}</li>{{ end }}
+      </ul>
+    </li>
+    <li class="tree-branch">
+      <div class="branch-heading"><h3>三叶草安全技术小组</h3><span class="branch-state">SYCLOVER</span></div>
+      <p class="branch-description">Pwn 方向。待发力……</p>
+    </li>
+    <li class="tree-branch earth-branch">
+      <div class="branch-heading"><h3>Earth Online</h3><span class="branch-state">LV18 / LV++</span></div>
+      <p class="branch-description">一些觉得重要的个人经历。</p>
+      <ul class="tree-twigs achievement-twigs">
+        {{ range hugo.Data.achievements.items }}<li><h4>{{ .title }}</h4><p>{{ .description }}</p></li>{{ end }}
+      </ul>
+    </li>
+  </ul>
+  <span class="tree-end" aria-hidden="true"></span>
+</section>

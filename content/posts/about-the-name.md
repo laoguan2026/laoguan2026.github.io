@@ -4,7 +4,7 @@ date: 2026-12-12T00:00:00+08:00
 draft: false
 summary: "Shamirsol 这个名字是怎么来的。"
 tags: ["随笔"]
-categories: ["日常发癫"]
+categories: ["日常整活"]
 ---
 
 随便写写。

@@ -1,0 +1,6 @@
+{{ $page := .page }}
+{{ $category := "other" }}{{ if in $page.Params.categories "日常学习" }}{{ $category = "study" }}{{ else if in $page.Params.categories "日常整活" }}{{ $category = "life" }}{{ end }}
+<article class="note-row" data-category="{{ $category }}"><a class="note-link" href="{{ $page.RelPermalink }}">
+  <span class="note-number" aria-hidden="true">{{ printf "%02d" .number }}</span>
+  <div class="note-body"><div class="note-meta">{{ if .contest }}<span>{{ $page.Params.discipline }} / {{ $page.Params.week }}</span>{{ else }}<time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>{{ range first 1 ($page.GetTerms "categories") }}<span class="meta-separator" aria-hidden="true">/</span><span>{{ .LinkTitle }}</span>{{ end }}{{ end }}</div><h3>{{ if and .contest $page.Params.challenge }}{{ $page.Params.challenge }}{{ else }}{{ $page.Title }}{{ end }}</h3>{{ with $page.Summary }}<p>{{ . | plainify | htmlUnescape | truncate 100 }}</p>{{ end }}</div><span class="note-arrow" aria-hidden="true">↗</span>
+</a></article>

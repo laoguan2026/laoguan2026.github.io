@@ -1,85 +1,15 @@
 {{ define "main" }}
-
-<header class="page-header">
-  {{- partial "breadcrumbs.html" . }}
-  <h1>{{ .Title }}</h1>
-  {{- if .Description }}
-  <div class="post-description">
-    {{ .Description | markdownify }}
-  </div>
-  {{- end }}
-</header>
-
-{{/* ===== 日常学习 ===== */}}
-<section class="blog-section">
-  <h2 class="blog-section-title">
-    <span class="blog-section-dot"></span>
-    日常学习
-  </h2>
-  <div class="blog-section-line"></div>
-
-  {{ $studyPages := where .Pages "Params.categories" "intersect" (slice "日常学习") }}
-  {{ if $studyPages }}
-    {{ range $studyPages }}
-    <article class="post-entry">
-      <header class="entry-header">
-        <h2 class="entry-hint-parent">
-          {{ .Title }}
-          {{- if .Draft }}
-          <span class="entry-hint" title="Draft">草稿</span>
-          {{- end }}
-        </h2>
-      </header>
-      {{- if (ne (.Param "hideSummary") true) }}
-      <div class="entry-content">
-        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
-      </div>
-      {{- end }}
-      <footer class="entry-footer">
-        {{ partial "post_meta.html" . -}}
-      </footer>
-      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
-    </article>
-    {{ end }}
-  {{ else }}
-    <p class="empty-note">暂无内容</p>
-  {{ end }}
+{{ $study := where .RegularPages "Params.categories" "intersect" (slice "日常学习") }}
+{{ $life := where .RegularPages "Params.categories" "intersect" (slice "日常整活") }}
+<header class="page-header collection-header"><p class="eyebrow">THE NOTEBOOK</p><h1>博客<span class="heading-dot">.</span></h1><p class="page-description">学习有学习的进度，整活有整活的快乐。</p></header>
+<nav class="notebook-nav" aria-label="博客分区"><a href="#study">01 <span>日常学习</span><span aria-hidden="true">↘</span></a><a href="#life">02 <span>日常整活</span><span aria-hidden="true">↘</span></a></nav>
+<section class="notebook-section" id="study" aria-labelledby="study-title">
+  <div class="section-heading"><div><p class="eyebrow">01 / LEARNING</p><h2 id="study-title">日常学习</h2><p class="section-description">学习感想、过程笔记，还有那些终于解出来的题。</p></div><span class="collection-count">{{ len $study }} 篇</span></div>
+  <a class="contest-entry" href="{{ "ctf/geek-17/" | relURL }}"><span class="eyebrow">CTF 专辑</span><span>第十七届极客大挑战</span><span class="secondary-text">Stimecho · 校内组冠军</span><span class="contest-entry-arrow" aria-hidden="true">↗</span></a>
+  <div class="notes-list">{{ range $i, $post := $study.ByDate.Reverse }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1)) }}{{ else }}<p class="empty-note">学习记录，慢慢写下来。</p>{{ end }}</div>
 </section>
-
-{{/* ===== 日常发癫 ===== */}}
-<section class="blog-section">
-  <h2 class="blog-section-title">
-    <span class="blog-section-dot"></span>
-    日常发癫
-  </h2>
-  <div class="blog-section-line"></div>
-
-  {{ $madPages := where .Pages "Params.categories" "intersect" (slice "日常发癫") }}
-  {{ if $madPages }}
-    {{ range $madPages }}
-    <article class="post-entry">
-      <header class="entry-header">
-        <h2 class="entry-hint-parent">
-          {{ .Title }}
-          {{- if .Draft }}
-          <span class="entry-hint" title="Draft">草稿</span>
-          {{- end }}
-        </h2>
-      </header>
-      {{- if (ne (.Param "hideSummary") true) }}
-      <div class="entry-content">
-        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
-      </div>
-      {{- end }}
-      <footer class="entry-footer">
-        {{ partial "post_meta.html" . -}}
-      </footer>
-      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
-    </article>
-    {{ end }}
-  {{ else }}
-    <p class="empty-note">暂无内容</p>
-  {{ end }}
+<section class="notebook-section" id="life" aria-labelledby="life-title">
+  <div class="section-heading"><div><p class="eyebrow">02 / JUST FOR FUN</p><h2 id="life-title">日常整活</h2><p class="section-description">认真生活，偶尔跑偏。把觉得有趣的东西留在这里。</p></div><span class="collection-count">{{ len $life }} 篇</span></div>
+  <div class="notes-list">{{ range $i, $post := $life.ByDate.Reverse }}{{ partial "note_row.html" (dict "page" $post "number" (add $i 1)) }}{{ else }}<p class="empty-note">这次会整什么活呢？</p>{{ end }}</div>
 </section>
-
 {{ end }}
