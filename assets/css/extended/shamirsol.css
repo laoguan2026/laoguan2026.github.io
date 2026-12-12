@@ -433,3 +433,51 @@ a:hover {
         padding: 60px 0;
     }
 }
+
+/* ============================================================
+   博客页分区（日常学习 / 日常发癫）
+   ============================================================ */
+.blog-section {
+    margin-bottom: 4em;
+}
+
+.blog-section:last-child {
+    margin-bottom: 0;
+}
+
+.blog-section-title {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 0 0 0.5em 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.05em;
+}
+
+.blog-section-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50% !important;
+}
+
+.blog-section-line {
+    width: 30px;
+    height: 2px;
+    background: var(--border);
+    margin-bottom: 1.5em;
+    margin-left: 1px;
+}
+
+.blog-section .post-entry {
+    margin-bottom: 1em;
+}
+
+.empty-note {
+    color: var(--secondary);
+    font-style: italic;
+    font-size: 0.9em;
+    margin: 1em 0;
+}

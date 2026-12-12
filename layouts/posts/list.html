@@ -1,0 +1,85 @@
+{{ define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description | markdownify }}
+  </div>
+  {{- end }}
+</header>
+
+{{/* ===== 日常学习 ===== */}}
+<section class="blog-section">
+  <h2 class="blog-section-title">
+    <span class="blog-section-dot"></span>
+    日常学习
+  </h2>
+  <div class="blog-section-line"></div>
+
+  {{ $studyPages := where .Pages "Params.categories" "intersect" (slice "日常学习") }}
+  {{ if $studyPages }}
+    {{ range $studyPages }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">
+          {{ .Title }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">草稿</span>
+          {{- end }}
+        </h2>
+      </header>
+      {{- if (ne (.Param "hideSummary") true) }}
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+      </div>
+      {{- end }}
+      <footer class="entry-footer">
+        {{ partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{ end }}
+  {{ else }}
+    <p class="empty-note">暂无内容</p>
+  {{ end }}
+</section>
+
+{{/* ===== 日常发癫 ===== */}}
+<section class="blog-section">
+  <h2 class="blog-section-title">
+    <span class="blog-section-dot"></span>
+    日常发癫
+  </h2>
+  <div class="blog-section-line"></div>
+
+  {{ $madPages := where .Pages "Params.categories" "intersect" (slice "日常发癫") }}
+  {{ if $madPages }}
+    {{ range $madPages }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">
+          {{ .Title }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">草稿</span>
+          {{- end }}
+        </h2>
+      </header>
+      {{- if (ne (.Param "hideSummary") true) }}
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+      </div>
+      {{- end }}
+      <footer class="entry-footer">
+        {{ partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{ end }}
+  {{ else }}
+    <p class="empty-note">暂无内容</p>
+  {{ end }}
+</section>
+
+{{ end }}
