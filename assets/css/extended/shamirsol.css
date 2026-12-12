@@ -312,7 +312,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .sun-core::after{content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s}
 .sun-core:hover::after,.sun-core:focus-visible::after{opacity:.3;transform:scale(1)}
 .sun-core:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
-.sun-cover{fill:var(--theme);transform:translate(-30px,3px);transition:transform .32s ease-in-out}
+.sun-face{fill-opacity:.12;transition:fill-opacity .3s}
+.is-obscuring .sun-face{fill-opacity:.94}
+.is-retreating .sun-face{fill-opacity:.12;transition-duration:2.4s}
+.sun-cover{fill:#010103;transform:translate(-30px,3px);transition:transform .32s ease-in-out}
 .sun-corona{stroke:var(--accent);opacity:var(--sun-progress);filter:drop-shadow(0 0 3px currentColor);transition:opacity .4s}
 .sun-hit{fill:transparent;stroke:none;pointer-events:all}
 .sun-ray{cursor:pointer;outline:none}
@@ -337,8 +340,8 @@ a.sun-whisper:hover{text-decoration:underline;text-underline-offset:4px}
 .tree-root.is-eclipsed [data-sun-trace="github"]{animation-delay:-.9s}
 .tree-root.is-eclipsed [data-sun-trace="games"]{animation-delay:-1.8s}
 .tree-root.is-eclipsed [data-sun-trace="bilibili"]{animation-delay:-2.7s}
-.sun-light{position:absolute;z-index:4;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity 1s ease}
-.is-eclipsed:not(.is-retreating) .sun-light{opacity:1;transition:opacity .7s .35s ease}
+.sun-light{position:absolute;z-index:4;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;filter:blur(.7px);transition:opacity 1s ease}
+.is-eclipsed:not(.is-retreating) .sun-light[data-ready="true"]{opacity:1;transition:opacity .7s ease}
 .is-retreating .sun-light{opacity:0;transition:opacity 2.4s ease}
 .tree-root.is-retreating .sun-trace{animation:none}
 .tree-root.is-retreating .sun-corona{opacity:0;transition-duration:2.4s}
