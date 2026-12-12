@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Shamirsσl - 自定义样式
    烈日 × 硬石 × 枪口火光
    纯黑白灰为主，焦橙仅作交互点缀
@@ -7,7 +7,6 @@
 /* ---- 变量覆盖 ---- */
 :root {
     --radius: 2px;
-    --accent: #ff6b1a; /* 焦橙 - 枪口火光色，极少量使用 */
 }
 
 /* 暗黑模式：更深的黑，更锐的白 */
@@ -50,7 +49,7 @@
 }
 
 .first-entry .main-info h1 .sigma {
-    color: var(--accent);
+    color: var(--primary);
     font-weight: 300;
     font-style: italic;
 }
@@ -62,7 +61,7 @@
     letter-spacing: 0.08em;
     margin-top: 0.8em;
     margin-bottom: 1.2em;
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--primary);
     padding-left: 0.8em;
     display: inline-block;
     font-style: italic;
@@ -101,8 +100,8 @@ a {
 }
 
 a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
 }
 
 /* 导航链接 hover 去掉下划线，保持干净 */
@@ -121,8 +120,8 @@ a:hover {
 }
 
 .post-tags a:hover, .terms-tags a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--primary);
+    color: var(--primary);
     background: transparent;
 }
 
@@ -155,8 +154,8 @@ a:hover {
 }
 
 .top-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 /* ---- 归档页时间线 ---- */
@@ -175,7 +174,7 @@ a:hover {
 }
 
 #searchbox input:focus {
-    border-color: var(--accent);
+    border-color: var(--primary);
     outline: none;
 }
 
@@ -199,12 +198,12 @@ a:hover {
 }
 
 #theme-toggle:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 /* ---- 选中文字颜色 ---- */
 ::selection {
-    background: var(--accent);
+    background: var(--primary);
     color: #fff;
 }
 
@@ -224,5 +223,5 @@ a:hover {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+    background: var(--primary);
 }
