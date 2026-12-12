@@ -258,8 +258,9 @@ a:hover {
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.3) 0%,
-        rgba(10, 10, 10, 0.5) 50%,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.25) 40%,
+        rgba(10, 10, 10, 0.4) 75%,
         var(--theme) 100%
     );
     z-index: 1;
@@ -316,6 +317,10 @@ a:hover {
    ============================================================ */
 .home-section {
     padding: 80px 0;
+}
+
+.home-about {
+    padding-top: 60px;
 }
 
 .section-inner {
