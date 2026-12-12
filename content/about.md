@@ -22,3 +22,5 @@ ShowWordCount: false
 ### 找到我
 
 GitHub：[@laoguan2026](https://github.com/laoguan2026)
+
+QQ号：[3245433208@qq.com](mailto:3245433208@qq.com)
