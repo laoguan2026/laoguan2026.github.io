@@ -1,0 +1,101 @@
+{{ define "main" }}
+
+{{/* ===== HERO 区 ===== */}}
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Shamirs<span class="sigma">σ</span>l</h1>
+    <div class="hero-tagline">fact the shame · face the pwn</div>
+    <div class="hero-scroll-hint">
+      <span>↓</span>
+    </div>
+  </div>
+</section>
+
+{{/* ===== 关于简介 ===== */}}
+<section class="home-section home-about">
+  <div class="section-inner">
+    <h2 class="section-title">关于</h2>
+    <div class="section-line"></div>
+    <p class="about-text">
+      成都信息工程大学 · 网络空间安全 · 大一在读<br>
+      CTF Pwn 方向 · 二进制安全学习中
+    </p>
+  </div>
+</section>
+
+{{/* ===== 经历时间线 ===== */}}
+<section class="home-section home-timeline">
+  <div class="section-inner">
+    <h2 class="section-title">经历</h2>
+    <div class="section-line"></div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.11</div>
+        <div class="timeline-content">
+          <h3>加入三叶草安全技术小组</h3>
+          <p>Pwn 方向成员</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.11</div>
+        <div class="timeline-content">
+          <h3>第十七届极客大挑战 · 一等奖</h3>
+          <p>Writeup 待补充</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026.11</div>
+        <div class="timeline-content">
+          <h3>诚信大第二届院 CTF</h3>
+          <p></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ===== 最新文章 ===== */}}
+<section class="home-section home-latest">
+  <div class="section-inner">
+    <h2 class="section-title">最新</h2>
+    <div class="section-line"></div>
+
+    {{ $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+    {{ $latest := first 3 $pages }}
+    {{ range $latest }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">
+          {{ .Title }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">草稿</span>
+          {{- end }}
+        </h2>
+      </header>
+      {{- if (ne (.Param "hideSummary") true) }}
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+      </div>
+      {{- end }}
+      <footer class="entry-footer">
+        {{ partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{ end }}
+
+    <div class="home-more">
+      <a href="/posts/">→ 查看全部文章</a>
+    </div>
+  </div>
+</section>
+
+{{ end }}

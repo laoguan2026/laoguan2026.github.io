@@ -225,3 +225,211 @@ a:hover {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
 }
+
+/* ============================================================
+   首页 Hero
+   ============================================================ */
+.hero {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(-1 * var(--gap));
+    margin-right: calc(-1 * var(--gap));
+    margin-top: calc(-1 * var(--gap));
+    height: 80vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(10, 10, 10, 0.5) 50%,
+        var(--theme) 100%
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--primary);
+    padding: 0 24px;
+}
+
+.hero-title {
+    font-size: clamp(2.5em, 8vw, 5em);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin: 0;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title .sigma {
+    font-weight: 300;
+    font-style: italic;
+}
+
+.hero-tagline {
+    font-size: clamp(0.9em, 2vw, 1.1em);
+    color: rgba(240, 240, 240, 0.75);
+    letter-spacing: 0.15em;
+    margin-top: 1em;
+    font-style: italic;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: rgba(240, 240, 240, 0.5);
+    font-size: 1.5em;
+    animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+    50% { transform: translateX(-50%) translateY(10px); opacity: 1; }
+}
+
+/* ============================================================
+   首页分区通用
+   ============================================================ */
+.home-section {
+    padding: 80px 0;
+}
+
+.section-inner {
+    max-width: var(--main-width);
+    margin: 0 auto;
+    padding: 0 var(--gap);
+}
+
+.section-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin: 0 0 0.5em 0;
+    letter-spacing: 0.05em;
+}
+
+.section-line {
+    width: 40px;
+    height: 2px;
+    background: var(--primary);
+    margin-bottom: 2.5em;
+}
+
+/* ---- 关于 ---- */
+.about-text {
+    font-size: 1.05em;
+    line-height: 2;
+    color: var(--content);
+}
+
+/* ============================================================
+   时间线
+   ============================================================ */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 1px solid var(--border);
+    margin-left: 6px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5em;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -37px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    background: var(--theme);
+    border: 2px solid var(--primary);
+    border-radius: 50% !important;
+}
+
+.timeline-date {
+    font-size: 0.85em;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4em;
+}
+
+.timeline-content h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin: 0 0 0.3em 0;
+}
+
+.timeline-content p {
+    font-size: 0.95em;
+    color: var(--secondary);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   首页最新文章
+   ============================================================ */
+.home-latest .post-entry {
+    margin-bottom: 1em;
+}
+
+.home-more {
+    margin-top: 2em;
+    text-align: right;
+    font-size: 0.95em;
+}
+
+.home-more a {
+    color: var(--secondary);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.15s ease;
+}
+
+.home-more a:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero {
+        height: 70vh;
+        min-height: 400px;
+    }
+
+    .home-section {
+        padding: 60px 0;
+    }
+}

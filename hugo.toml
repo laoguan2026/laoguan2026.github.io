@@ -77,21 +77,21 @@ defaultContentLanguage = "zh-cn"
 
 [menu]
   [[menu.main]]
-    identifier = "archives"
-    name = "归档"
-    url = "/archives/"
+    identifier = "home"
+    name = "首页"
+    url = "/"
     weight = 10
 
   [[menu.main]]
-    identifier = "categories"
-    name = "分类"
-    url = "/categories/"
+    identifier = "posts"
+    name = "博客"
+    url = "/posts/"
     weight = 20
 
   [[menu.main]]
-    identifier = "tags"
-    name = "标签"
-    url = "/tags/"
+    identifier = "archives"
+    name = "归档"
+    url = "/archives/"
     weight = 30
 
   [[menu.main]]

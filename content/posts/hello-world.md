@@ -4,7 +4,7 @@ date: 2026-12-12T00:00:00+08:00
 draft: false
 summary: "博客终于搭起来了，简单记录一下起点。"
 tags: ["随笔", "CTF"]
-categories: ["随笔"]
+categories: ["日常学习"]
 ---
 
 ## 🎉 博客开张啦
