@@ -16,6 +16,15 @@
   document.addEventListener('keydown', event => {if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {closeMenu(); toggle.focus();}});
   document.addEventListener('click', event => {if (!event.target.closest('.site-nav')) closeMenu();});
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
+  const themeButton = document.getElementById('theme-toggle');
+  const describeTheme = () => {
+    const label = document.documentElement.dataset.theme === 'dark' ? '切换为日间模式' : '切换为夜间模式';
+    themeButton?.setAttribute('aria-label', label);
+    themeButton?.setAttribute('title', label);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--theme').trim());
+  };
+  describeTheme();
+  new MutationObserver(describeTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 })();
 </script>
 {{ if or .IsHome (eq .Layout "about") }}{{ with resources.Get "js/sun.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}

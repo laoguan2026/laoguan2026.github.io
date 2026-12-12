@@ -15,9 +15,10 @@
 
     const light = dial.querySelector('.sun-light');
     let occlusionCanvas, lightSignature = '', lightWorker, lightRevision=0;
+    let lastPaint, latestLightFrame, pendingLightFrame, lightBusy=false, lightDeferred, lastLightAt=0;
 
     function scatter(frame){
-      const {w,h,scale,sx,sy,radius,maskWidth,maskHeight,maskScale,rgb,strength}=frame;
+      const {w,h,scale,sx,sy,radius,maskWidth,maskHeight,maskScale,rgb,strength,dark}=frame;
       const blockers=new Uint8ClampedArray(frame.mask), result=new Uint8ClampedArray(w*h*4), samples=[];
       let totalWeight=0;
       for(let i=0;i<96;i++){
@@ -38,7 +39,8 @@
           const visible=Math.pow(transmitted/totalWeight,6);
           const haze=(1-Math.exp(-(distance-20)/70))*Math.exp(-distance/300)*(1-Math.pow(distance/radius,4));
           const i=(y*w+x)*4;
-          result[i]=rgb[0];result[i+1]=rgb[1];result[i+2]=rgb[2];result[i+3]=Math.round(255*strength*haze*visible);
+          const scattering=dark?visible:1-visible;
+          result[i]=rgb[0];result[i+1]=rgb[1];result[i+2]=rgb[2];result[i+3]=Math.round(255*strength*haze*scattering);
         }
       }
       return result;
@@ -46,9 +48,14 @@
 
 
     function paintLight() {
-      if (!eclipsed || retreating || !light) return;
-      const anchor=dial.getBoundingClientRect(), width=document.documentElement.clientWidth, height=innerHeight;
+      if(!light) return;
       const center=core.getBoundingClientRect(), sx=center.left+center.width/2, sy=center.top+center.height/2;
+      if(lastPaint) light.style.transform='translate('+(sx-lastPaint.sx)+'px,'+(sy-lastPaint.sy)+'px)';
+      if(!eclipsed||retreating) return;
+      clearTimeout(lightDeferred);
+      const now=performance.now();
+      if(now-lastLightAt<100){lightDeferred=setTimeout(paintLight,100-(now-lastLightAt));return;}
+      const anchor=dial.getBoundingClientRect(), width=document.documentElement.clientWidth, height=innerHeight;
       const radius=Math.hypot(width,height)+80;
       const left=0, top=0, fieldW=width, fieldH=height;
       if(fieldW<=0||fieldH<=0) return;
@@ -79,9 +86,9 @@
           if(character.trim())run.glyphs.push({text:character,x:box.left,y:box.top});
         }
       }
-      const signature=JSON.stringify([width,height,isDark,parts.map(part=>[part.text,Math.round(part.x-anchor.left),Math.round(part.y-anchor.top),Math.round(part.w),part.font])]);
+      const signature=JSON.stringify([width,height,isDark,Math.round(sx),Math.round(sy),parts.map(part=>[part.text,Math.round(part.x-anchor.left),Math.round(part.y-anchor.top),Math.round(part.w),part.font])]);
       if(signature===lightSignature) return;
-      lightSignature=signature;
+      lightSignature=signature;lastLightAt=now;
       const maskScale=Math.min(devicePixelRatio||1,1.5,1600/fieldW);
       occlusionCanvas ||= document.createElement('canvas');
       occlusionCanvas.width=Math.ceil(fieldW*maskScale);occlusionCanvas.height=Math.ceil(fieldH*maskScale);
@@ -100,23 +107,35 @@
       for(let i=3;i<blockers.length;i+=4) if(blockers[i]>72) blockerPixels++;
       const renderScale=Math.min(1,640/fieldW,500/fieldH);
       const w=Math.ceil(fieldW*renderScale),h=Math.ceil(fieldH*renderScale),id=++lightRevision;
-      if(light.width!==w||light.height!==h){light.width=w;light.height=h;light.dataset.ready='false';}
-      light.style.left=-anchor.left+'px';light.style.top=-anchor.top+'px';
-      light.style.width=fieldW+'px';light.style.height=fieldH+'px';
-      const frame={id,w,h,scale:renderScale,sx,sy,radius,maskWidth:occlusionCanvas.width,maskHeight:occlusionCanvas.height,
-        maskScale,rgb:isDark?[237,238,233]:[25,28,33],strength:isDark ? .34 : .16,mask:blockers.buffer};
-      const present=(message)=>{
+      const frame={id,w,h,scale:renderScale,sx,sy,radius,width:fieldW,height:fieldH,maskWidth:occlusionCanvas.width,maskHeight:occlusionCanvas.height,
+        maskScale,dark:isDark,rgb:isDark?[237,238,233]:[25,28,33],strength:isDark ? .34 : .48,mask:blockers.buffer};
+      latestLightFrame=frame;
+      const present=message=>{
         if(message.id!==lightRevision||!eclipsed||retreating)return;
+        const meta=latestLightFrame, current=core.getBoundingClientRect();
+        light.width=message.w;light.height=message.h;
+        light.style.left='0px';light.style.top='0px';
+        light.style.width=meta.width+'px';light.style.height=meta.height+'px';
+        lastPaint={sx:meta.sx,sy:meta.sy};
+        light.style.transform='translate('+(current.left+current.width/2-meta.sx)+'px,'+(current.top+current.height/2-meta.sy)+'px)';
         light.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(message.pixels),message.w,message.h),0,0);
+        light.dataset.sourceX=String(meta.sx);light.dataset.sourceY=String(meta.sy);
         light.dataset.ready='true';light.dataset.revision=String(message.id);
       };
       if(typeof Worker!=='undefined'){
         if(!lightWorker){
           const url=URL.createObjectURL(new Blob(['const scatter='+scatter.toString()+';onmessage=e=>{const f=e.data,p=scatter(f);postMessage({id:f.id,w:f.w,h:f.h,pixels:p.buffer},[p.buffer]);};'],{type:'text/javascript'}));
           lightWorker=new Worker(url);URL.revokeObjectURL(url);
-          lightWorker.onmessage=event=>present(event.data);
+          lightWorker.onmessage=event=>{
+            lightBusy=false;present(event.data);
+            if(pendingLightFrame&&lightWorker){
+              const next=pendingLightFrame;pendingLightFrame=null;lightBusy=true;
+              lightWorker.postMessage(next,[next.mask]);
+            }
+          };
         }
-        lightWorker.postMessage(frame,[blockers.buffer]);
+        if(lightBusy) pendingLightFrame=frame;
+        else{lightBusy=true;lightWorker.postMessage(frame,[frame.mask]);}
       }else{
         setTimeout(()=>{const pixels=scatter(frame);present({id,w,h,pixels:pixels.buffer});},0);
       }
@@ -210,9 +229,9 @@
       dial.dataset.committed='false';
       root.classList.remove('is-eclipsed','is-retreating','is-obscuring');
       dial.dataset.eclipse='false'; dial.dataset.phase='idle';
-      lightSignature='';lightRevision++;if(lightWorker){lightWorker.terminate();lightWorker=null;}if(light)light.dataset.ready='false';
+      lightSignature='';lightRevision++;lastPaint=null;latestLightFrame=null;pendingLightFrame=null;lightBusy=false;clearTimeout(lightDeferred);if(lightWorker){lightWorker.terminate();lightWorker=null;}if(light)light.dataset.ready='false';
       [light,occlusionCanvas].filter(Boolean).forEach(canvas=>{canvas.width=1;canvas.height=1;});
-      if(light){light.style.width='0px';light.style.height='0px';}
+      if(light){light.style.width='0px';light.style.height='0px';light.style.transform='none';}
       setProgress(0,0);
       if (hovered) show(hovered,'hover',dial.querySelector('[data-sun-ray="'+hovered+'"]'));
       status.textContent='日食退去，太阳重新亮起。';
