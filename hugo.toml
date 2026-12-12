@@ -40,14 +40,13 @@ defaultContentLanguage = "zh-cn"
   VisitCount = false
 
   [params.homeInfoParams]
-    Title = "Hi, I'm Shamirsol 👋"
+    Title = "Shamirs<span class='sigma'>σ</span>l"
+    TagLine = "烈日之下 · 欺瞒无处"
     Content = """
-    **CTF Pwn 选手 · SYC 技术小组新人 · 大一新生**
+    **CTF Pwn · SYC 技术小组 · 大一新生**
 
-    🚧 博客正在施工中...
-
-    这里会记录我的 CTF Pwn 学习之路、技术笔记、以及一些乱七八糟的个人随想。
-    喜欢钢琴曲，喜欢简约的黑白线条，偶尔玩泰拉瑞亚、Minecraft、边狱巴士和恶魔轮盘。
+    🚧 博客施工中。
+    这里会放 Pwn 题解、二进制学习笔记、和一些乱七八糟的东西。
     """
 
 [[params.socialIcons]]

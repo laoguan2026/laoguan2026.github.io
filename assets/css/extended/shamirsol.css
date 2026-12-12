@@ -1,0 +1,227 @@
+/* ============================================================
+   Shamirsσl - 自定义样式
+   烈日 × 硬石 × 枪口火光
+   纯黑白灰为主，焦橙仅作交互点缀
+   ============================================================ */
+
+/* ---- 变量覆盖 ---- */
+:root {
+    --radius: 2px;
+    --accent: #ff6b1a; /* 焦橙 - 枪口火光色，极少量使用 */
+}
+
+/* 暗黑模式：更深的黑，更锐的白 */
+:root[data-theme="dark"] {
+    --theme: #0a0a0a;       /* 近纯黑 - 背景 */
+    --entry: #111111;       /* 微亮黑 - 卡片 */
+    --primary: #f0f0f0;     /* 冷白 - 主文字 */
+    --secondary: #888888;   /* 中灰 - 次要文字 */
+    --tertiary: #1a1a1a;    /* 深灰 - 三级背景 */
+    --content: #d4d4d4;     /* 灰白 - 正文 */
+    --code-block-bg: #0d0d0d; /* 代码块背景 */
+    --code-bg: #141414;     /* 行内代码背景 */
+    --border: #2a2a2a;      /* 深灰边框 */
+}
+
+/* 亮色模式也走冷峻路线 */
+:root {
+    --theme: #ffffff;
+    --entry: #fafafa;
+    --primary: #111111;
+    --secondary: #666666;
+    --tertiary: #e8e8e8;
+    --content: #1a1a1a;
+    --code-block-bg: #111111;
+    --code-bg: #f0f0f0;
+    --border: #d0d0d0;
+}
+
+/* ---- 全局：去圆角，加硬边 ---- */
+* {
+    border-radius: var(--radius) !important;
+}
+
+/* ---- 首页 Hero 标题 ---- */
+.first-entry .main-info h1 {
+    font-size: 2.8em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3em;
+}
+
+.first-entry .main-info h1 .sigma {
+    color: var(--accent);
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* 签名行 */
+.main-info .tag-line {
+    font-size: 0.95em;
+    color: var(--secondary);
+    letter-spacing: 0.15em;
+    margin-top: 0.8em;
+    margin-bottom: 1.2em;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.8em;
+    display: inline-block;
+}
+
+/* ---- 文章卡片：硬边 + 细线底部分割 ---- */
+.post-entry {
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.post-entry:hover {
+    border-color: var(--primary);
+    transform: translateX(2px);
+}
+
+/* 去掉默认的 entry 背景差，靠线条区分 */
+.post-entry {
+    background: var(--theme);
+}
+
+/* ---- 分割线：锐利实线 ---- */
+hr, .page-header hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+}
+
+/* ---- 链接：默认无色，hover 焦橙 ---- */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* 导航链接 hover 去掉下划线，保持干净 */
+.nav a:hover {
+    border-bottom: none;
+}
+
+/* ---- 标签 / 分类标签 ---- */
+.post-tags a, .terms-tags a {
+    border: 1px solid var(--border);
+    background: transparent;
+    padding: 4px 12px;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+    transition: all 0.15s ease;
+}
+
+.post-tags a:hover, .terms-tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: transparent;
+}
+
+/* ---- 代码块：细边框 + 无圆角 ---- */
+.post-content pre,
+.post-content .highlight {
+    border: 1px solid var(--border);
+}
+
+.post-content code {
+    padding: 2px 6px;
+    font-size: 0.9em;
+}
+
+/* ---- 引用块：左侧粗线 + 灰字 ---- */
+.post-content blockquote {
+    border-left: 3px solid var(--primary);
+    color: var(--secondary);
+    font-style: normal;
+    padding-left: 1.2em;
+    margin: 1.5em 0;
+    background: transparent;
+}
+
+/* ---- 按钮 / 回到顶部 ---- */
+.top-link {
+    border: 1px solid var(--border);
+    background: var(--entry);
+    transition: all 0.15s ease;
+}
+
+.top-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---- 归档页时间线 ---- */
+.archive-entry .archive-meta {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- 搜索框 ---- */
+#searchbox input {
+    border: 1px solid var(--border);
+    background: var(--entry);
+    color: var(--primary);
+    padding: 10px 14px;
+    transition: border-color 0.15s ease;
+}
+
+#searchbox input:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* ---- 目录 ---- */
+.toc {
+    border: 1px solid var(--border);
+    background: var(--entry);
+}
+
+/* ---- 页脚 ---- */
+.footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.85em;
+    color: var(--secondary);
+}
+
+/* ---- 主题切换按钮 ---- */
+#theme-toggle {
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+
+#theme-toggle:hover {
+    color: var(--accent);
+}
+
+/* ---- 选中文字颜色 ---- */
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---- 滚动条（暗色模式下更细更冷） ---- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--theme);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--tertiary);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
