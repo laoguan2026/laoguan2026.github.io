@@ -43,8 +43,6 @@ defaultContentLanguage = "zh-cn"
     Title = "Shamirs<span class='sigma'>σ</span>l"
     TagLine = "fact the shame · face the pwn"
     Content = """
-    **CTF Pwn · SYC 技术小组 · 大一新生**
-
     🚧 博客施工中。
     这里会放 Pwn 题解、二进制学习笔记、和一些乱七八糟的东西。
     """
