@@ -69,5 +69,7 @@ if published != head:
     result=subprocess.run(['git','-C',str(REPO),'hash-object','-t','commit','-w','--stdin'],input=payload,capture_output=True,check=True)
     if result.stdout.decode().strip()!=published: raise RuntimeError('本地提交校验失败。')
 api(PROJECT+'/git/refs/heads/main','PATCH',{'sha':published,'force':False})
-git('merge','--ff-only',published); git('update-ref','refs/remotes/origin/main',published)
+# The API normalizes commit metadata, so the remote commit can have the same
+# tree and parent but a different SHA. Move the local ref to that verified SHA.
+git('update-ref','refs/heads/main',published,head); git('update-ref','refs/remotes/origin/main',published)
 print(json.dumps({'published_commit':published,'files':len(entries),'url':'https://laoguan2026.github.io/?v='+published[:8]},ensure_ascii=False))
