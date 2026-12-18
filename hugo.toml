@@ -96,6 +96,12 @@ defaultContentLanguage = "zh-cn"
     weight = 30
 
   [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 35
+
+  [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"

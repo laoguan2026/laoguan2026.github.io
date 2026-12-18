@@ -366,4 +366,5 @@ a.sun-whisper:hover{text-decoration:underline;text-underline-offset:4px}
 [data-theme="light"] .copy-code:hover{color:#111317;background:#eef0f3}
 [data-theme="light"] .post-content blockquote{color:#535d6b}
 [data-theme="light"] .article-image-link img{border:1px solid var(--border)}
+.mermaid{margin:28px 0;padding:18px 12px;border:1px solid var(--border);background:var(--code-block-bg);overflow:auto;text-align:center}.mermaid svg{max-width:100%;height:auto}.mermaid .node rect,.mermaid .node circle,.mermaid .node polygon{fill:var(--entry);stroke:var(--accent)}.mermaid .edgePath .path,.mermaid .flowchart-link{stroke:var(--secondary)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
