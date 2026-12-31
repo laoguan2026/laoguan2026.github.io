@@ -1,0 +1,8 @@
+{{- if and (.Param "ShowToc") (strings.Contains .TableOfContents "<a ") -}}
+<details class="article-outline" id="article-outline" open>
+  <summary class="outline-toggle"><span class="outline-title">{{ i18n "toc" | default "目录" }}</span></summary>
+  <nav class="outline-panel" aria-label="文章目录">
+    <div class="outline-scroll">{{ .TableOfContents }}</div>
+  </nav>
+</details>
+{{- end -}}

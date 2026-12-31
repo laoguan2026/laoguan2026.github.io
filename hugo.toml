@@ -130,5 +130,10 @@ defaultContentLanguage = "zh-cn"
   minMatchCharLength = 0
   keys = ["title", "permalink", "summary", "content"]
 
+[markup.tableOfContents]
+  startLevel = 1
+  endLevel = 4
+  ordered = false
+
 [pagination]
   pagerSize = 10
